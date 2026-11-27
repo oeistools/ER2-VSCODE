@@ -1,0 +1,11 @@
+# Only the extension itself goes into the .vsix
+.git/**
+node_modules/**
+tests/**
+dist/**
+Makefile
+project.mk
+.gitignore
+.copier-answers.yml
+PROYECTO.md
+TODO.md

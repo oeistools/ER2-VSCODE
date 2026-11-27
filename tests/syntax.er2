@@ -1,0 +1,29 @@
+# SYNTAX TEST "source.er2" "the ER2 additions to Python"
+sym x, y
+# <--- keyword.other.sym.er2
+f = x^2 + 2*x + 1
+#    ^ keyword.operator.arithmetic.power.er2
+print(7 ^^ 2, (x + 1)^3)
+#       ^^ keyword.operator.bitwise.xor.er2
+#                    ^ keyword.operator.arithmetic.power.er2
+n ^^= 3
+# ^^^ keyword.operator.bitwise.xor.er2
+m ^= 2
+# ^^ keyword.operator.arithmetic.power.er2
+k = 5r + 0x1Fr + 1_000r
+#   ^^ constant.numeric.raw.er2
+#        ^^^^^ constant.numeric.raw.er2
+#                ^^^^^^ constant.numeric.raw.er2
+s = "a^b sym x 5r"
+#     ^ - keyword.operator.arithmetic.power.er2
+#        ^^^ - keyword.other.sym.er2
+#              ^^ - constant.numeric.raw.er2
+# sym x and 2^3 in a comment
+#  ^^^ - keyword.other.sym.er2
+#              ^ - keyword.operator.arithmetic.power.er2
+symbol = 3
+# <------ - keyword.other.sym.er2
+def g(n):
+# <--- storage.type.function.python
+    return n^2
+#           ^ keyword.operator.arithmetic.power.er2

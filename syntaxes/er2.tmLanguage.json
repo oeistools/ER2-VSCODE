@@ -1,0 +1,11 @@
+{
+  "$comment": "ER2 is a superset of Python: an .er2 file is Python's grammar, and the three ER2 rules come from er2.injection.tmLanguage.json, injected everywhere except in strings and comments (the rule the preparser follows).",
+  "name": "ER2",
+  "scopeName": "source.er2",
+  "fileTypes": ["er2"],
+  "patterns": [
+    {
+      "include": "source.python"
+    }
+  ]
+}

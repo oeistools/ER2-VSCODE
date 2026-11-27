@@ -1,0 +1,27 @@
+{
+  "$comment": "The ER2 additions to Python (ER2's docs/LANGUAGE.md, section 3): sym declarations, ^ as power and ^^ as XOR, and raw literals such as 5r. An injection, so they apply inside brackets too; never in strings or comments.",
+  "scopeName": "er2.injection",
+  "injectionSelector": "L:source.er2 -string -comment",
+  "patterns": [
+    {
+      "match": "^\\s*(sym)(?=\\s+[A-Za-z_])",
+      "captures": {
+        "1": {
+          "name": "keyword.other.sym.er2"
+        }
+      }
+    },
+    {
+      "match": "\\^\\^=?",
+      "name": "keyword.operator.bitwise.xor.er2"
+    },
+    {
+      "match": "\\^=?",
+      "name": "keyword.operator.arithmetic.power.er2"
+    },
+    {
+      "match": "\\b(?:0[xX][0-9a-fA-F_]+|0[bB][01_]+|0[oO][0-7_]+|[0-9][0-9_]*)r\\b",
+      "name": "constant.numeric.raw.er2"
+    }
+  ]
+}

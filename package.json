@@ -1,0 +1,59 @@
+{
+  "name": "er2-vscode",
+  "displayName": "ER2",
+  "description": "Syntax highlighting for ER2, mathematical Python: .er2 files.",
+  "version": "0.1.0",
+  "publisher": "oeistools",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/oeistools/ER2-VSCODE"
+  },
+  "homepage": "https://oeistools.github.io/ER2/",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "keywords": [
+    "er2",
+    "mathematics",
+    "python",
+    "sympy",
+    "pari"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "er2",
+        "aliases": [
+          "ER2",
+          "er2"
+        ],
+        "extensions": [
+          ".er2"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "er2",
+        "scopeName": "source.er2",
+        "path": "./syntaxes/er2.tmLanguage.json"
+      },
+      {
+        "scopeName": "er2.injection",
+        "path": "./syntaxes/er2.injection.tmLanguage.json",
+        "injectTo": [
+          "source.er2"
+        ]
+      }
+    ]
+  },
+  "devDependencies": {
+    "@vscode/vsce": "4.1.1",
+    "vscode-tmgrammar-test": "0.1.3"
+  }
+}

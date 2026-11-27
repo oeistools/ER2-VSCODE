@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Grammar tests and package
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm install -g prettier@3
+      - run: make setup
+      - run: make check
+      - run: make build
+      - uses: actions/upload-artifact@v5
+        with:
+          name: vsix
+          path: dist/*.vsix
+          if-no-files-found: error
