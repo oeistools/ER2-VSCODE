@@ -20,6 +20,11 @@ LINT_STRICT ?= 1
 export LINT_STRICT
 LINT_COMMON_CMD ?= $(if $(wildcard $(LINT_REPO)),bash "$(LINT_REPO)")
 
+# Prettier for JSON, JavaScript and CSS, with the 79 columns of
+# CON-COD-001 (FMT-JSO-001); a repo with its own pinned Prettier sets
+# PRETTIER = npx --no-install prettier --print-width 79 in project.mk.
+PRETTIER    ?= prettier --print-width 79
+
 ifeq ($(KIND),python)
 SETUP_CMD   ?= uv sync
 FORMAT_CMD  ?= uv run ruff format . && uv run ruff check --fix .
@@ -67,10 +72,10 @@ ifeq ($(KIND),extension)
 WEB_FILES   ?= $(wildcard src/*.js tests/*.mjs assets/css/*.css)
 SETUP_CMD   ?= $(VENDOR_CMD)
 # without files, Prettier would wait for standard input: skip it
-FORMAT_CMD  ?= $(if $(WEB_FILES),prettier --write $(WEB_FILES))
+FORMAT_CMD  ?= $(if $(WEB_FILES),$(PRETTIER) --write $(WEB_FILES))
 LINT_CMD    ?= for f in $(filter %.js %.mjs,$(WEB_FILES)); do \
                node --check "$$f"; done && \
-               $(if $(WEB_FILES),prettier --check $(WEB_FILES) &&) \
+               $(if $(WEB_FILES),$(PRETTIER) --check $(WEB_FILES) &&) \
                python3 -c "import json; json.load(open('manifest.json'))"
 TEST_CMD    ?= $(VENDOR_CMD) && node --test tests/
 ZIP         ?= dist/$(notdir $(CURDIR)).zip
@@ -78,10 +83,12 @@ BUILD_CMD   ?= $(VENDOR_CMD) && mkdir -p dist && rm -f $(ZIP) && \
                zip -qr $(ZIP) manifest.json src assets LICENSE && \
                echo "$(ZIP)"
 CLEAN_CMD   ?= rm -rf dist
+# then Prettier, whose format is the norm for JSON (FMT-JSO-001)
 VERSION_CMD ?= python3 -c "import json; p = 'manifest.json'; \
                d = json.load(open(p)); d['version'] = '$(VERSION)'; \
                open(p, 'w').write(json.dumps(d, indent=2, \
-               ensure_ascii=False) + chr(10))"
+               ensure_ascii=False) + chr(10))" && \
+               $(PRETTIER) --write manifest.json
 endif
 
 ifeq ($(KIND),vscode)
@@ -91,11 +98,11 @@ ifeq ($(KIND),vscode)
 # the package (a .vsix in dist/).
 JSON_FILES  ?= $(wildcard *.json syntaxes/*.json snippets/*.json)
 SETUP_CMD   ?= $(if $(wildcard package-lock.json),npm ci,npm install)
-FORMAT_CMD  ?= $(if $(JSON_FILES),prettier --write $(JSON_FILES))
+FORMAT_CMD  ?= $(if $(JSON_FILES),$(PRETTIER) --write $(JSON_FILES))
 LINT_CMD    ?= for f in $(JSON_FILES); do \
                python3 -c "import json, sys; json.load(open(sys.argv[1]))" \
                "$$f"; done && \
-               $(if $(JSON_FILES),prettier --check $(JSON_FILES))
+               $(if $(JSON_FILES),$(PRETTIER) --check $(JSON_FILES))
 TEST_CMD    ?= npx --no-install vscode-tmgrammar-test 'tests/**/*.er2'
 BUILD_CMD   ?= mkdir -p dist && npx --no-install vsce package --out dist/
 CLEAN_CMD   ?= rm -rf dist
