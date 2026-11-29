@@ -13,7 +13,7 @@ SETUP_CMD := npm ci && $(MAKE) --no-print-directory vendor
 # Prettier is a pinned devDependency (package.json), run with npx, never
 # a global install: the same version here and in CI. Recursive "=" so
 # JSON_FILES, set by the Makefile after this file, is used when it runs.
-PRETTIER = npx --no-install prettier
+PRETTIER = npx --no-install prettier --print-width 79
 FORMAT_CMD = $(if $(JSON_FILES),$(PRETTIER) --write $(JSON_FILES))
 LINT_CMD = for f in $(JSON_FILES); do \
            python3 -c "import json, sys; json.load(open(sys.argv[1]))" \
