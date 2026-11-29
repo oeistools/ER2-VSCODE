@@ -12,3 +12,10 @@ All notable changes are recorded here. The format follows
   power, `^^` as XOR, raw literals such as `5r`), injected outside strings and comments.
 - Language configuration: comments, brackets, auto-closing pairs and Python's indentation.
 - Grammar tests (`tests/syntax.er2`, vscode-tmgrammar-test) and `make check` / `make build`.
+
+### Fixed
+
+- `sym` is highlighted as ER2's `docs/LANGUAGE.md` §3.5 R1 defines it: also after `:` and `;`
+  (`if c: sym t`, `sym x; y = x^2`), and only when names that are not Python keywords follow and
+  end the statement (`sym in names`, `sym x + 1`, `sym(x)` stay plain Python). Tests for each case.
+- Prettier is a pinned devDependency (3.10.1), run with `npx`; CI no longer installs it globally.

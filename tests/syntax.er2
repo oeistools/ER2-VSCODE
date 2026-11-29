@@ -27,3 +27,21 @@ def g(n):
 # <--- storage.type.function.python
     return n^2
 #           ^ keyword.operator.arithmetic.power.er2
+if c: sym t
+#     ^^^ keyword.other.sym.er2
+sym u; v = u^2
+# <--- keyword.other.sym.er2
+w = 1; sym z
+#      ^^^ keyword.other.sym.er2
+sym a, b  # two symbols
+# <--- keyword.other.sym.er2
+sym in names
+# <--- - keyword.other.sym.er2
+sym x + 1
+# <--- - keyword.other.sym.er2
+sym(x)
+# <--- - keyword.other.sym.er2
+sym = 3
+# <--- - keyword.other.sym.er2
+d = {1: sym}
+#       ^^^ - keyword.other.sym.er2

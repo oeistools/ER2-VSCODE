@@ -18,7 +18,6 @@ jobs:
         with:
           node-version: 24
           cache: npm
-      - run: npm install -g prettier@3
       - run: make setup
       - run: make check
       - run: make build

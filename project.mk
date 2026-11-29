@@ -10,6 +10,15 @@ VSCODE_COMMIT := 69047191fc427f2f92828279aae1d90d8eeda7ab
 PYTHON_GRAMMAR := tests/grammars/MagicPython.tmLanguage.json
 PYTHON_GRAMMAR_SHA256 := ca981430eb3df004f4955bb7cba51ad06c4d8408d168c81eec7059d7d9aec5c8
 SETUP_CMD := npm ci && $(MAKE) --no-print-directory vendor
+# Prettier is a pinned devDependency (package.json), run with npx, never
+# a global install: the same version here and in CI. Recursive "=" so
+# JSON_FILES, set by the Makefile after this file, is used when it runs.
+PRETTIER = npx --no-install prettier
+FORMAT_CMD = $(if $(JSON_FILES),$(PRETTIER) --write $(JSON_FILES))
+LINT_CMD = for f in $(JSON_FILES); do \
+           python3 -c "import json, sys; json.load(open(sys.argv[1]))" \
+           "$$f"; done && \
+           $(if $(JSON_FILES),$(PRETTIER) --check $(JSON_FILES))
 TEST_CMD := $(MAKE) --no-print-directory vendor && \
             npx --no-install vscode-tmgrammar-test \
             -g $(PYTHON_GRAMMAR) 'tests/*.er2'
