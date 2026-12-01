@@ -27,6 +27,7 @@ TEST_CMD := $(MAKE) --no-print-directory vendor && \
 .PHONY: vendor
 vendor: ## Download Python's grammar for the tests (pinned, sha256)
 	@mkdir -p $(dir $(PYTHON_GRAMMAR))
-	@[ -f $(PYTHON_GRAMMAR) ] || curl -fsSL -o $(PYTHON_GRAMMAR) \
+	@[ -f $(PYTHON_GRAMMAR) ] || curl -fsSL --retry 5 --retry-delay 10 \
+		--retry-all-errors -o $(PYTHON_GRAMMAR) \
 		"https://raw.githubusercontent.com/microsoft/vscode/$(VSCODE_COMMIT)/extensions/python/syntaxes/MagicPython.tmLanguage.json"
 	@echo "$(PYTHON_GRAMMAR_SHA256)  $(PYTHON_GRAMMAR)" | sha256sum -c --quiet

@@ -19,6 +19,12 @@ jobs:
         with:
           node-version-file: .nvmrc
           cache: npm
+      # Python's grammar is pinned to a VS Code commit: download it once,
+      # not on every run (raw.githubusercontent.com may answer 429)
+      - uses: actions/cache@v6
+        with:
+          path: tests/grammars
+          key: python-grammar-${{ hashFiles('project.mk') }}
       - run: make setup
       - run: make check
       - run: make build
