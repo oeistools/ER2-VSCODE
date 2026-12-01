@@ -1,5 +1,9 @@
 # ER2 for VS Code
 
+[![CI](https://github.com/oeistools/ER2-VSCODE/actions/workflows/ci.yml/badge.svg)](https://github.com/oeistools/ER2-VSCODE/actions/workflows/ci.yml)
+[![VS Code](https://img.shields.io/badge/VS%20Code-%E2%89%A5%201.80-blue)](https://code.visualstudio.com/)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+
 Syntax highlighting for [ER2](https://github.com/oeistools/ER2), mathematical Python, in
 `.er2` files.
 

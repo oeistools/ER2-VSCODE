@@ -8,6 +8,8 @@ All notable changes are recorded here. The format follows
 
 ### Added
 
+- Three README badges: CI, the VS Code versions supported and the
+  licence.
 - The `er2` language for `.er2` files: Python's grammar plus the ER2 additions (`sym`, `^` as
   power, `^^` as XOR, raw literals such as `5r`), injected outside strings and comments.
 - Language configuration: comments, brackets, auto-closing pairs and Python's indentation.
