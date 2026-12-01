@@ -1,3 +1,4 @@
+# (c) ER2-VSCODE 2026
 # Managed by the project template - do not edit. Project settings and
 # extra targets go in project.mk; update with `copier update --trust`.
 
