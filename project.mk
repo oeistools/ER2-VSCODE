@@ -1,3 +1,4 @@
+# (c) ER2-VSCODE 2026
 # Project-specific make settings and targets (the repo owns this file).
 # The Makefile (managed by the template) includes it first, so any
 # *_CMD set here replaces the default for KIND=vscode; set it empty

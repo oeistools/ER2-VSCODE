@@ -42,4 +42,4 @@ each assertion line in `tests/syntax.er2` names the scope expected under the `^`
 
 ## Licence
 
-MIT, see `LICENSE`.
+(c) Enrique Pérez Herrero. MIT, see [`LICENSE`](LICENSE).
