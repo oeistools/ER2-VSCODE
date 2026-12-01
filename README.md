@@ -3,6 +3,7 @@
 [![CI](https://github.com/oeistools/ER2-VSCODE/actions/workflows/ci.yml/badge.svg)](https://github.com/oeistools/ER2-VSCODE/actions/workflows/ci.yml)
 [![VS Code](https://img.shields.io/badge/VS%20Code-%E2%89%A5%201.80-blue)](https://code.visualstudio.com/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+[![ER2](https://raw.githubusercontent.com/oeistools/ER2/main/assets/er2-badge.svg)](https://oeistools.github.io/ER2/)
 
 Syntax highlighting for [ER2](https://github.com/oeistools/ER2), mathematical Python, in
 `.er2` files.

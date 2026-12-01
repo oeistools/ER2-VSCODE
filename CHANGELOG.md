@@ -8,6 +8,7 @@ All notable changes are recorded here. The format follows
 
 ### Added
 
+- The README shows the ER2 badge, linked to ER2's documentation.
 - Three README badges: CI, the VS Code versions supported and the
   licence.
 - The `er2` language for `.er2` files: Python's grammar plus the ER2 additions (`sym`, `^` as
