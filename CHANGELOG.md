@@ -8,6 +8,8 @@ All notable changes are recorded here. The format follows
 
 ### Added
 
+- `oo`, `I`, `pi` and `E` are highlighted as constants (`constant.language.er2`), as Python's
+  `True` and `None`; not after a dot (`pari.pi`). The same rule is in ER2's `er2.xml`.
 - `make test-er2 ER2=<path>`: the grammar tested on every `.er2` program of an ER2 checkout,
   with assertions written by `tools/er2_syntax_tests.py`; CI runs it on ER2's `main` branch
   (0.10, 22 programs, 132 assertions, all passing). The README says how to install the

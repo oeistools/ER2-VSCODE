@@ -1,5 +1,5 @@
 {
-  "$comment": "The ER2 additions to Python (ER2's docs/LANGUAGE.md, section 3): sym declarations, ^ as power and ^^ as XOR, and raw literals such as 5r. An injection, so they apply inside brackets too; never in strings or comments.",
+  "$comment": "The ER2 additions to Python (ER2's docs/LANGUAGE.md, section 3): sym declarations, ^ as power and ^^ as XOR, raw literals such as 5r, and the prelude's constants oo, I, pi and E. An injection, so they apply inside brackets too; never in strings or comments.",
   "scopeName": "er2.injection",
   "injectionSelector": "L:source.er2 -string -comment",
   "patterns": [
@@ -23,6 +23,11 @@
     {
       "match": "\\b(?:0[xX][0-9a-fA-F_]+|0[bB][01_]+|0[oO][0-7_]+|[0-9][0-9_]*)r\\b",
       "name": "constant.numeric.raw.er2"
+    },
+    {
+      "match": "(?<![\\w.])(?:oo|I|pi|E)\\b",
+      "name": "constant.language.er2",
+      "$comment": "The prelude's constants, highlighted as Python's True and None; not after a dot (pari.pi is an attribute). The same rule as er2.xml, ER2's highlighting in Quarto."
     }
   ]
 }

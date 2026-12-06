@@ -10,7 +10,8 @@ Syntax highlighting for [ER2](https://github.com/oeistools/ER2), mathematical Py
 
 ER2 is a superset of Python, and so is this grammar: an `.er2` file is highlighted with VS Code's
 own Python grammar, plus the additions of ER2's language (its
-[specification](https://github.com/oeistools/ER2/blob/main/docs/LANGUAGE.md), section 3):
+[specification](https://github.com/oeistools/ER2/blob/main/docs/LANGUAGE.md), section 3) and the
+constants of its prelude:
 
 | ER2 | Highlighted as |
 | --- | --- |
@@ -18,6 +19,7 @@ own Python grammar, plus the additions of ER2's language (its
 | `x^2`, `a ^= 2` | the power operator (in Python `^` is XOR) |
 | `a ^^ b`, `a ^^= b` | XOR |
 | `5r`, `0x1Fr`, `1_000r` | a raw literal |
+| `oo`, `I`, `pi`, `E` | a constant, as `True` and `None` (not `pari.pi`, an attribute) |
 
 Inside strings and comments nothing changes, as in ER2's preparser: `"a^b"` is just text. The
 rules are injected into Python's grammar, so they apply inside brackets and function bodies too.

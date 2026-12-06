@@ -45,3 +45,23 @@ sym = 3
 # <--- - keyword.other.sym.er2
 d = {1: sym}
 #       ^^^ - keyword.other.sym.er2
+print(oo, -oo, I, pi, E)
+#     ^^ constant.language.er2
+#          ^^ constant.language.er2
+#              ^ constant.language.er2
+#                 ^^ constant.language.er2
+#                     ^ constant.language.er2
+z = f(n=oo, k=[pi, {E: 1}])
+#       ^^ constant.language.er2
+#              ^^ constant.language.er2
+#                   ^ constant.language.er2
+w = pari.pi + x.E + ooo + Ix + Euler + epi
+#        ^^ - constant.language.er2
+#               ^ - constant.language.er2
+#                   ^^^ - constant.language.er2
+#                         ^^ - constant.language.er2
+#                              ^ - constant.language.er2
+#                                      ^^ - constant.language.er2
+t = "pi and oo in a string"  # oo in a comment
+#    ^^ - constant.language.er2
+#                               ^^ - constant.language.er2
