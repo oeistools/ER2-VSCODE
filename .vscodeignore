@@ -2,6 +2,7 @@
 .git/**
 node_modules/**
 tests/**
+tools/**
 dist/**
 Makefile
 project.mk

@@ -32,6 +32,15 @@ From a release, download `er2-vscode-<version>.vsix` and run:
 code --install-extension er2-vscode-0.1.0.vsix
 ```
 
+In [Positron](https://positron.posit.co/), which is built on VS Code (1.111 in Positron
+2026.06), the same file installs with `positron --install-extension er2-vscode-0.1.0.vsix`.
+
+## Compatibility
+
+The grammar follows ER2's syntax, which has not changed since ER2 0.7 (the stable table of
+section 3 of the specification). CI checks it on every `.er2` program of ER2's `main` branch,
+the release being prepared included (0.10), besides its own tests.
+
 ## Develop
 
 Requires Node 20 or later.
@@ -40,10 +49,13 @@ Requires Node 20 or later.
 make setup    # npm ci, and Python's grammar for the tests (pinned, sha256)
 make check    # JSON and Prettier, then the grammar tests (tests/*.er2)
 make build    # the .vsix, in dist/
+make test-er2 ER2=../ER2   # the grammar on every .er2 program of an ER2 checkout
 ```
 
 The tests use [vscode-tmgrammar-test](https://github.com/PanAeon/vscode-tmgrammar-test):
 each assertion line in `tests/syntax.er2` names the scope expected under the `^` marks above it.
+`make test-er2` writes those lines itself (`tools/er2_syntax_tests.py`): Python's tokenizer finds
+every `^`, `^^`, `sym` and raw literal of ER2's programs, as ER2's preparser does.
 
 ## Licence
 

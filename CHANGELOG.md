@@ -8,6 +8,10 @@ All notable changes are recorded here. The format follows
 
 ### Added
 
+- `make test-er2 ER2=<path>`: the grammar tested on every `.er2` program of an ER2 checkout,
+  with assertions written by `tools/er2_syntax_tests.py`; CI runs it on ER2's `main` branch
+  (0.10, 22 programs, 132 assertions, all passing). The README says how to install the
+  `.vsix` in Positron, and which ER2 releases the grammar follows.
 - The README shows the ER2 badge, linked to ER2's documentation.
 - Three README badges: CI, the VS Code versions supported and the
   licence.

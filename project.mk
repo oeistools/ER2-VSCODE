@@ -31,3 +31,17 @@ vendor: ## Download Python's grammar for the tests (pinned, sha256)
 		--retry-all-errors -o $(PYTHON_GRAMMAR) \
 		"https://raw.githubusercontent.com/microsoft/vscode/$(VSCODE_COMMIT)/extensions/python/syntaxes/MagicPython.tmLanguage.json"
 	@echo "$(PYTHON_GRAMMAR_SHA256)  $(PYTHON_GRAMMAR)" | sha256sum -c --quiet
+
+# ER2's own programs as grammar tests: every .er2 file of an ER2
+# checkout (ER2=path), with assertions on ER2's syntax written by
+# tools/er2_syntax_tests.py. CI runs it on ER2's main branch.
+ER2 ?=
+ER2_TESTS := dist/er2-tests
+.PHONY: test-er2
+test-er2: vendor ## Test the grammar on ER2's programs (ER2=path to ER2)
+	@[ -n "$(ER2)" ] || { echo "ER2=path to an ER2 checkout"; exit 2; }
+	@python3 tools/er2_syntax_tests.py $(ER2_TESTS) \
+	  $$(find "$(ER2)/examples" "$(ER2)/tests/examples" -name '*.er2' \
+	     | sort)
+	@npx --no-install vscode-tmgrammar-test -g $(PYTHON_GRAMMAR) \
+	  '$(ER2_TESTS)/*.er2'
