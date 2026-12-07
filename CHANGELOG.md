@@ -8,6 +8,8 @@ All notable changes are recorded here. The format follows
 
 ### Added
 
+- The extension's icon (`images/icon.png`, 256×256, made from ER2's
+  `assets/er2-icon.svg`), shown by the Marketplace and Open VSX.
 - `oo`, `I`, `pi` and `E` are highlighted as constants (`constant.language.er2`), as Python's
   `True` and `None`; not after a dot (`pari.pi`). The same rule is in ER2's `er2.xml`.
 - `make test-er2 ER2=<path>`: the grammar tested on every `.er2` program of an ER2 checkout,

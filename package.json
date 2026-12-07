@@ -10,6 +10,7 @@
     "url": "https://github.com/oeistools/ER2-VSCODE"
   },
   "homepage": "https://oeistools.github.io/ER2/",
+  "icon": "images/icon.png",
   "engines": {
     "vscode": "^1.80.0",
     "node": ">=24"
