@@ -6,10 +6,15 @@ All notable changes are recorded here. The format follows
 
 ## [Unreleased]
 
+## [0.1.0] — 2026-12-09
+
+First release, as a `.vsix` attached to the GitHub release (it is not on
+any extension store).
+
 ### Added
 
 - The extension's icon (`images/icon.png`, 256×256, made from ER2's
-  `assets/er2-icon.svg`), shown by Open VSX.
+  `assets/er2-icon.svg`), shown in the extensions view.
 - `oo`, `I`, `pi` and `E` are highlighted as constants (`constant.language.er2`), as Python's
   `True` and `None`; not after a dot (`pari.pi`). The same rule is in ER2's `er2.xml`.
 - `make test-er2 ER2=<path>`: the grammar tested on every `.er2` program of an ER2 checkout,
