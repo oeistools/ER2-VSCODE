@@ -11,3 +11,6 @@ project.mk
 PROYECTO.md
 TODO.md
 PUBLISHING.md
+.github/**
+.ruff_cache/**
+.nvmrc
