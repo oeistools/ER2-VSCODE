@@ -28,14 +28,20 @@ It is the same set of rules as `examples/er2.xml`, the highlighting ER2 uses in 
 
 ## Install
 
-From a release, download `er2-vscode-<version>.vsix` and run:
+In [Positron](https://positron.posit.co/), VSCodium, Cursor and other editors built on VS Code
+that use [Open VSX](https://open-vsx.org/extension/oeistools/er2-vscode), search for "ER2" in
+the extensions view.
+
+Microsoft's VS Code searches its own Marketplace, where the extension is not published. There,
+download `er2-vscode-<version>.vsix` from a
+[release](https://github.com/oeistools/ER2-VSCODE/releases) and run:
 
 ```sh
 code --install-extension er2-vscode-0.1.0.vsix
 ```
 
-In [Positron](https://positron.posit.co/), which is built on VS Code (1.111 in Positron
-2026.06), the same file installs with `positron --install-extension er2-vscode-0.1.0.vsix`.
+The same file installs in Positron, which is built on VS Code (1.111 in Positron 2026.06),
+with `positron --install-extension er2-vscode-0.1.0.vsix`.
 
 ## Compatibility
 
